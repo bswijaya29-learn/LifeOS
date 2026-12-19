@@ -1,0 +1,66 @@
+{
+  "name": "lifeos",
+  "productName": "LifeOS",
+  "desktopName": "LifeOS.desktop",
+  "version": "0.1.0",
+  "description": "LifeOS - personal productivity, daily activity tracker & task management desktop app",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "author": "LifeOS",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run typecheck && npm run build:electron && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "package": "npm run build && electron-builder --linux dir",
+    "dist": "npm run build && electron-builder --linux AppImage",
+    "install:desktop": "node scripts/install-desktop.mjs",
+    "install:app": "npm run dist && node scripts/install-desktop.mjs",
+    "uninstall:desktop": "node scripts/install-desktop.mjs --uninstall"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "44.11.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  },
+  "build": {
+    "appId": "id.lifeos.desktop",
+    "productName": "LifeOS",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "executableName": "lifeos",
+      "syncDesktopName": true
+    }
+  }
+}
